@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.FieldSource;
 
-public class BoolVectorTest {
+public class OneByteBoolContainerTest {
     
     private static final boolean[][] testData =  
     {
