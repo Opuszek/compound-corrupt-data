@@ -20,7 +20,7 @@ public class TwoByteValueContainer {
     public TwoByteValueContainer(Value... values) {
         if (values.length > SIZE) {
             throw new IllegalArgumentException(
-                    String.format("TwoByteValueContainer can store only %d booleans", SIZE)
+                    String.format("TwoByteValueContainer can store only %d values", SIZE)
             );
         }
 
@@ -33,11 +33,15 @@ public class TwoByteValueContainer {
             }
         }
     }
+    
+    public char bitData() {
+        return bitData;
+    }
 
     public Value get(int i) {
         if (i < 0 || i > 7) {
             throw new IndexOutOfBoundsException(
-                    String.format("TwoByteValueContainer can store only %d booleans", SIZE)
+                    String.format("TwoByteValueContainer can store only %d values", SIZE)
             );
         }
         int shiftsToEnd = SIZE - 1;
@@ -80,7 +84,6 @@ public class TwoByteValueContainer {
                     return value;
                 }
             }
-            System.out.println(Integer.toString(code, 2));
             throw new IllegalArgumentException("A value cannot be decoded.");
         }
 

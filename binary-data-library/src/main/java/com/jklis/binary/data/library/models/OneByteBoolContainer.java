@@ -29,6 +29,10 @@ public class OneByteBoolContainer {
         }
     }
     
+     public byte bitData() {
+        return bitData;
+    }
+    
     public boolean[] toBoolArray() {
         boolean[] result = new boolean[8];
         for (int i=0; i<SIZE; i++) {
