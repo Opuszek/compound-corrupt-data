@@ -13,6 +13,11 @@
     <dependencyManagement>
         <dependencies>
             <dependency>
+                <groupId>org.apache.kafka</groupId>
+                <artifactId>kafka-clients</artifactId>
+                <version>3.9.0</version>
+            </dependency>
+            <dependency>
                 <groupId>org.junit.jupiter</groupId>
                 <artifactId>junit-jupiter</artifactId>
                 <version>5.13.4</version>
@@ -43,7 +48,7 @@
         </pluginManagement>
     </build>
     <modules>
-        <module>binary-data-library</module>
+        <module>data-provider</module>
         <module>data-producer</module>
     </modules>
 </project>

@@ -1,0 +1,23 @@
+services:
+  kafka:
+    container_name: kafka_data_service
+    image: apache/kafka:4.0.0@sha256:3f7b939115cd4872e9cee9369d80bd69712fde55f9902f46d793f64848dedc75
+    ports:
+      - "9092:9092"
+    networks:
+      - ds_bridge
+  data_provider:
+    container_name: data_provider
+    image: data_provider
+    build:
+      dockerfile: ./dockerfiles/data-provider/Dockerfile
+    volumes:
+        - type: bind
+          source: ../data
+          target: /data
+    
+      
+      
+networks:
+  ds_bridge:
+    driver: bridge
