@@ -1,10 +1,11 @@
 package com.jklis.data.service.commons.configuration.containers;
 
-import com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value;
-import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.FALSE;
-import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.TRUE;
-import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.UNKNOWN;
-import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.EMPTY;
+import com.jklis.data.service.commons.containers.TwoByteValueContainer;
+import com.jklis.data.service.commons.containers.TwoByteValueContainer.Value;
+import static com.jklis.data.service.commons.containers.TwoByteValueContainer.Value.FALSE;
+import static com.jklis.data.service.commons.containers.TwoByteValueContainer.Value.TRUE;
+import static com.jklis.data.service.commons.containers.TwoByteValueContainer.Value.UNKNOWN;
+import static com.jklis.data.service.commons.containers.TwoByteValueContainer.Value.EMPTY;
 import java.util.stream.Stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;

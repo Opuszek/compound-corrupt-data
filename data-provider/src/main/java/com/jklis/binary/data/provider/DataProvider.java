@@ -9,7 +9,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Import;
+import org.springframework.context.event.EventListener;
+import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
@@ -19,6 +22,9 @@ import org.springframework.scheduling.annotation.Scheduled;
 public class DataProvider {
 
     private static Logger LOGGER = Logger.getLogger(Utilities.class.getName());
+
+    @Autowired
+    private KafkaTemplate<String, String> kafkaTemplate;
 
     @Autowired
     DataService dataService;
@@ -35,10 +41,10 @@ public class DataProvider {
         LOGGER.info("Keeping alive");
     }
 
-}
-
-//    @EventListener(ApplicationReadyEvent.class)
-//    public void createData() {
+    @EventListener(ApplicationReadyEvent.class)
+    public void createData() {
+        kafkaTemplate.send("events", "That's a weird conversation");
+    }
 //        Integer numberOfFiles = FIL_NUM_PARAM;
 //        List<Boolean> successes = IntStream.range(1, numberOfFiles + 1)
 //                .mapToObj(String::valueOf)
@@ -47,4 +53,4 @@ public class DataProvider {
 //        long numberOfFailures = successes.stream().filter(b -> !b).count();
 //        LOGGER.log(numberOfFailures > 0 ? Level.WARNING : Level.INFO,
 //                String.format("Creation of %d files failed", numberOfFailures));
-//    }
+}

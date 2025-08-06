@@ -1,5 +1,6 @@
 package com.jklis.data.service.commons.configuration.containers;
 
+import com.jklis.data.service.commons.containers.OneByteBoolContainer;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
