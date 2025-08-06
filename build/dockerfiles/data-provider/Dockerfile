@@ -7,4 +7,4 @@ WORKDIR /opt/app
 COPY ${DATA_PROVIDER_JAR} .
 COPY ${DATA_PROVIDER_CONFIGURATION} .
 
-CMD ["java", "-jar", "data-provider.jar", "/opt/app/application.properties"]
+CMD ["java", "-jar", "data-provider.jar"]

@@ -2,8 +2,6 @@ package com.jklis.binary.data.library.utils;
 
 import com.jklis.binary.data.provider.containers.OneByteBoolContainer;
 import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -22,23 +20,6 @@ public final class Utilities {
     private static boolean initialized = false;
 
     private Utilities() {
-    }
-
-    public static void loadConfiguration(String path) throws IOException {
-        PROPERTIES.load(new FileInputStream(path));
-        initialized = true;
-    }
-
-    public static String getProperty(String property) {
-        checkIfConfigured();
-        String value = PROPERTIES.getProperty(property);
-        if (value == null) {
-            LOGGER.log(Level.WARNING, String.format("Property %s could not be found",
-                    property));
-            return "";
-        }
-        return value;
-
     }
 
     public static boolean createFileWithRandomData(String fullPath, int size) {
