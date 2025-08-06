@@ -1,4 +1,4 @@
-package com.jklis.binary.data.provider.containers;
+package com.jklis.data.service.commons.configuration.containers;
 
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;

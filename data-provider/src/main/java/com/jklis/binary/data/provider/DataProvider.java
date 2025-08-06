@@ -1,7 +1,6 @@
 package com.jklis.binary.data.provider;
 
 import com.jklis.binary.data.library.utils.Utilities;
-import com.jklis.binary.data.provider.services.KafkaService;
 import com.jklis.binary.data.provider.services.DataService;
 import com.jklis.data.service.commons.configuration.KafkaConfiguration;
 import java.io.IOException;
@@ -20,7 +19,6 @@ import org.springframework.scheduling.annotation.Scheduled;
 public class DataProvider {
 
     private static Logger LOGGER = Logger.getLogger(Utilities.class.getName());
-    private static final KafkaService service = new KafkaService();
 
     @Autowired
     DataService dataService;

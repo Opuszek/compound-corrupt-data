@@ -1,10 +1,10 @@
-package com.jklis.binary.data.library.models;
+package com.jklis.data.service.commons.configuration.containers;
 
-import com.jklis.binary.data.provider.containers.TwoByteValueContainer;
-import com.jklis.binary.data.provider.containers.TwoByteValueContainer.Value;
-import static com.jklis.binary.data.provider.containers.TwoByteValueContainer.Value.FALSE;
-import static com.jklis.binary.data.provider.containers.TwoByteValueContainer.Value.TRUE;
-import static com.jklis.binary.data.provider.containers.TwoByteValueContainer.Value.UNKNOWN;
+import com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value;
+import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.FALSE;
+import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.TRUE;
+import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.UNKNOWN;
+import static com.jklis.data.service.commons.configuration.containers.TwoByteValueContainer.Value.EMPTY;
 import java.util.stream.Stream;
 import static org.hamcrest.CoreMatchers.is;
 import static org.hamcrest.MatcherAssert.assertThat;
@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
-import static com.jklis.binary.data.provider.containers.TwoByteValueContainer.Value.EMPTY;
 
 public class TwoByteValueContainerTest {
 

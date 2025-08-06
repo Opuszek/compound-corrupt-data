@@ -1,6 +1,6 @@
 package com.jklis.binary.data.library.utils;
 
-import com.jklis.binary.data.provider.containers.OneByteBoolContainer;
+import com.jklis.data.service.commons.configuration.containers.OneByteBoolContainer;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
