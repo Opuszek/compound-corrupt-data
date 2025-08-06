@@ -3,6 +3,7 @@ package com.jklis.binary.data.provider;
 import com.jklis.binary.data.library.utils.Utilities;
 import com.jklis.binary.data.provider.services.DataService;
 import com.jklis.data.service.commons.configuration.KafkaConfiguration;
+import com.jklis.data.service.commons.messages.Event;
 import java.io.IOException;
 import java.util.logging.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ public class DataProvider {
     private static Logger LOGGER = Logger.getLogger(Utilities.class.getName());
 
     @Autowired
-    private KafkaTemplate<String, String> kafkaTemplate;
+    private KafkaTemplate<String, Event> kafkaTemplate;
 
     @Autowired
     DataService dataService;
@@ -43,8 +44,9 @@ public class DataProvider {
 
     @EventListener(ApplicationReadyEvent.class)
     public void createData() {
-        kafkaTemplate.send("events", "That's a weird conversation");
+        kafkaTemplate.send("events", new Event(Event.Type.NEW_FILE, "test event"));
     }
+
 //        Integer numberOfFiles = FIL_NUM_PARAM;
 //        List<Boolean> successes = IntStream.range(1, numberOfFiles + 1)
 //                .mapToObj(String::valueOf)
