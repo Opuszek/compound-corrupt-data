@@ -49,5 +49,23 @@ public class OneByteBoolContainerTest {
         OneByteBoolContainer bv = new OneByteBoolContainer();
         assertThrows(IndexOutOfBoundsException.class, () -> bv.get(bv.size()));
     }
-    
+
+    @Test
+    public void OneByteBoolContainerSetsBooleanValue() {
+        boolean[] testData = {false, true, true, false, true, false, true, false};
+        OneByteBoolContainer container = new OneByteBoolContainer(testData);
+        for (int i = 0; i < container.size(); i++) {
+            container.set(i, !testData[i]);
+            for (int y = 0; y < container.size(); y++) {
+                if (y <= i) {
+                    assertThat(container.get(y), is(!testData[y]));
+                } else {
+                    assertThat(container.get(y), is(testData[y]));
+                }
+
+            }
+        }
+
+    }
+
 }

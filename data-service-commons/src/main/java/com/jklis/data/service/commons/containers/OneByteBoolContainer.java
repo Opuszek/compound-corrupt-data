@@ -49,6 +49,17 @@ public class OneByteBoolContainer {
         return (byte) (mask & bitData) != 0b00000000;
     }
 
+    public void set(int i, boolean value) {
+        if (i < 0 || i > 7) {
+            throw new IndexOutOfBoundsException("OneByteBoolContainer can store only 8 booleans");
+        }
+        byte mask = (byte) (0b10000000 >> i);
+        if (value)
+            bitData = (byte) (bitData | mask);
+        else
+            bitData = (byte) (bitData & ~mask);
+    }
+
     public int size() {
         return SIZE;
     }
