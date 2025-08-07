@@ -19,15 +19,12 @@ import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Import;
 import org.springframework.context.event.EventListener;
 import org.springframework.kafka.core.KafkaTemplate;
-import org.springframework.scheduling.annotation.EnableScheduling;
-import org.springframework.scheduling.annotation.Scheduled;
 
 @SpringBootApplication
-@EnableScheduling
 @Import(KafkaConfiguration.class)
 public class DataProvider {
 
-    private static Logger LOGGER = Logger.getLogger(Utilities.class.getName());
+    private static Logger LOGGER = Logger.getLogger(DataProvider.class.getName());
 
     @Autowired
     private KafkaTemplate<String, Event> kafkaTemplate;
