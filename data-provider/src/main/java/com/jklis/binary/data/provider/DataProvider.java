@@ -51,8 +51,7 @@ public class DataProvider {
 
     @EventListener(ApplicationReadyEvent.class)
     public void createData() {
-        Integer numberOfFiles = FIL_NUM_PARAM;
-        Map<String, Boolean> createdFiles = IntStream.range(1, numberOfFiles + 1)
+        Map<String, Boolean> createdFiles = IntStream.range(1, FIL_NUM_PARAM + 1)
                 .mapToObj(i -> Utilities.generateRandomFileName(FILENAME_LENGTH))
                 .collect(Collectors.toMap(s -> s, dataService::createFileWithRandomData));
 

@@ -1,23 +1,47 @@
 services:
-  kafka:
+
+  kafka_data_service:
     container_name: kafka_data_service
-    environment:
-      KAFKA_AUTO_CREATE_TOPICS_ENABLE: true
     image: apache/kafka:4.0.0@sha256:3f7b939115cd4872e9cee9369d80bd69712fde55f9902f46d793f64848dedc75
     networks:
       - ds_bridge
+    healthcheck:
+#not a beautiful healthcheck, but the best way I found
+      test: ["CMD-SHELL", "cat /opt/kafka/logs/server.log | grep -i 'Kafka Server started'"]
+      interval: 10s
+      retries: 20
+      start_period: 60s
+      timeout: 5s
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://kafka_data_service:9092,CONTROLLER://kafka_data_service:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka_data_service:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka_data_service:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 1
+      
   data_provider:
     container_name: data_provider
     image: data_provider
     build:
       dockerfile: ./dockerfiles/data-provider/Dockerfile
+    networks:
+      - ds_bridge
     volumes:
-        - type: bind
-          source: ../data
-          target: /data
+      - type: bind
+        source: ../data
+        target: /data
+    depends_on:
+      kafka_data_service:
+        condition: service_healthy
     
-      
-      
+  
 networks:
   ds_bridge:
     driver: bridge

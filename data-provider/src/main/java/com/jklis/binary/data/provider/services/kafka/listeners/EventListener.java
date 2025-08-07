@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class EventListener {
 
-    @KafkaListener(topics="events", groupId="data-provider")
+    @KafkaListener(topics="EVENT", groupId="data-provider")
     public void listenGroupFoo(String message) {
         System.out.println("Received Message in group foo: " + message);
     }
