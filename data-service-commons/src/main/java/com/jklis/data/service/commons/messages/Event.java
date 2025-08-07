@@ -1,6 +1,9 @@
 package com.jklis.data.service.commons.messages;
 
 public class Event {
+    
+    public Event() {
+    }
 
     public Event(Type type, String value) {
         this.type = type;
@@ -24,6 +27,11 @@ public class Event {
 
     public void setValue(String value) {
         this.value = value;
+    }
+
+    @Override
+    public String toString() {
+        return "Event{" + "type=" + type + ", value=" + value + '}';
     }
 
     public enum Type {

@@ -41,11 +41,6 @@ public class DataProvider {
         SpringApplication.run(DataProvider.class, args);
     }
 
-    @Scheduled(fixedRate = 1 * 1000 * 60) // 1 minute
-    public void reportCurrentTime() {
-        LOGGER.info("Keeping alive");
-    }
-
     @EventListener(ApplicationReadyEvent.class)
     public void createData() {
         Map<String, Boolean> createdFiles = IntStream.range(1, FIL_NUM_PARAM + 1)
