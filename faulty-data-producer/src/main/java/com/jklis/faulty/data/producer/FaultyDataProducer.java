@@ -21,6 +21,6 @@ public class FaultyDataProducer {
 
     @Scheduled(fixedRate = 1 * 1000 * 60 *60)
     public void reportCurrentTime() {
-        // it keeps the application alive until explicitly closed
+        // keeps the application alive until explicitly closed
     }
 }

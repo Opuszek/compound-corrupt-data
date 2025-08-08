@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.producer.ProducerConfig;
+import org.apache.kafka.common.serialization.ByteArraySerializer;
 import org.apache.kafka.common.serialization.StringDeserializer;
 import org.apache.kafka.common.serialization.StringSerializer;
 import org.springframework.beans.factory.annotation.Value;
@@ -81,5 +82,24 @@ public class KafkaConfiguration {
     public KafkaTemplate<String, Event> eventKafkaTemplate() {
         return new KafkaTemplate<>(eventProducerFactory());
     }
+    
+    @Bean
+    public ProducerFactory<String, byte[]> dataProducerFactory() {
+        Map<String, Object> configProps = new HashMap<>();
+        configProps.put(
+                ProducerConfig.BOOTSTRAP_SERVERS_CONFIG,
+                address);
+        configProps.put(
+                ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG,
+                StringSerializer.class);
+        configProps.put(
+                ProducerConfig.VALUE_SERIALIZER_CLASS_CONFIG,
+                ByteArraySerializer.class);
+        return new DefaultKafkaProducerFactory<>(configProps);
+    }
 
+    @Bean
+    public KafkaTemplate<String, byte[]> dataKafkaTemplate() {
+        return new KafkaTemplate<>(dataProducerFactory());
+    }
 }
