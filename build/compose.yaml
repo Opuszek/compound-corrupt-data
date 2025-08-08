@@ -110,6 +110,14 @@ services:
       KAFKA_GROUP_ID: faulty_data_producer_5
     networks:
       - ds_bridge
+
+  faulty_data_consumer:
+    container_name: faulty_data_consumer
+    image: faulty_data_consumer
+    build:
+      dockerfile: ./dockerfiles/faulty-data-consumer/Dockerfile
+    networks:
+      - ds_bridge
     
   
 networks:
