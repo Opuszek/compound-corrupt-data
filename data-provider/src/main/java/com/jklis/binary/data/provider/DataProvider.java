@@ -62,7 +62,7 @@ public class DataProvider {
 
         long numberOfSuccesses = createdFiles.entrySet()
                 .stream()
-                .filter(e -> !e.getValue())
+                .filter(e -> e.getValue())
                 .count();
 
         long numberOfFailures = createdFiles.entrySet()

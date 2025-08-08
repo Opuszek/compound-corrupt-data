@@ -9,9 +9,9 @@ services:
 #not a beautiful healthcheck, but the best way I found
       test: ["CMD-SHELL", "cat /opt/kafka/logs/server.log | grep -i 'Kafka Server started'"]
       interval: 10s
-      retries: 20
-      start_period: 60s
-      timeout: 5s
+      retries: 3
+      start_period: 10s
+      timeout: 1s
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
@@ -40,6 +40,76 @@ services:
     depends_on:
       kafka_data_service:
         condition: service_healthy
+        
+  faulty_data_producer_1:
+    container_name: faulty_data_producer_1
+    image: faulty_data_producer
+    volumes:
+      - type: bind
+        source: ../data
+        target: /data
+    build:
+      dockerfile: ./dockerfiles/faulty-data-producer/Dockerfile
+    environment:
+      KAFKA_GROUP_ID: faulty_data_producer_1
+    networks:
+      - ds_bridge
+      
+  faulty_data_producer_2:
+    container_name: faulty_data_producer_2
+    image: faulty_data_producer
+    volumes:
+      - type: bind
+        source: ../data
+        target: /data
+    build:
+      dockerfile: ./dockerfiles/faulty-data-producer/Dockerfile
+    environment:
+      KAFKA_GROUP_ID: faulty_data_producer_2
+    networks:
+      - ds_bridge
+      
+  faulty_data_producer_3:
+    container_name: faulty_data_producer_3
+    image: faulty_data_producer
+    volumes:
+      - type: bind
+        source: ../data
+        target: /data
+    build:
+      dockerfile: ./dockerfiles/faulty-data-producer/Dockerfile
+    environment:
+      KAFKA_GROUP_ID: faulty_data_producer_3
+    networks:
+      - ds_bridge
+      
+  faulty_data_producer_4:
+    container_name: faulty_data_producer_4
+    image: faulty_data_producer
+    volumes:
+      - type: bind
+        source: ../data
+        target: /data
+    build:
+      dockerfile: ./dockerfiles/faulty-data-producer/Dockerfile
+    environment:
+      KAFKA_GROUP_ID: faulty_data_producer_4
+    networks:
+      - ds_bridge
+      
+  faulty_data_producer_5:
+    container_name: faulty_data_producer_5
+    image: faulty_data_producer
+    volumes:
+      - type: bind
+        source: ../data
+        target: /data
+    build:
+      dockerfile: ./dockerfiles/faulty-data-producer/Dockerfile
+    environment:
+      KAFKA_GROUP_ID: faulty_data_producer_5
+    networks:
+      - ds_bridge
     
   
 networks:
