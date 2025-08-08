@@ -55,13 +55,26 @@ public class DataProvider {
                         Topic.EVENT.name(), new Event(Event.Type.NEW_FILE, e.getKey()))
                 );
 
-        long numberOfFailures = createdFiles.entrySet()
+        logCreatingFiles(createdFiles);
+    }
+    
+    private void logCreatingFiles(Map<String, Boolean> createdFiles) {
+
+        long numberOfSuccesses = createdFiles.entrySet()
                 .stream()
                 .filter(e -> !e.getValue())
                 .count();
 
+        long numberOfFailures = createdFiles.entrySet()
+                .stream()
+                .filter(e -> !e.getValue())
+                .count();
+        
+        LOGGER.log(Level.INFO, String.format("%d files have been created", numberOfSuccesses));
+
         LOGGER.log(numberOfFailures > 0 ? Level.WARNING : Level.INFO,
                 String.format("Creation of %d files failed", numberOfFailures));
+
     }
 
 }
