@@ -28,5 +28,6 @@
         <module>data-service-commons</module>
         <module>data-provider</module>
         <module>faulty-data-producer</module>
+        <module>faulty-data-consumer</module>
     </modules>
 </project>

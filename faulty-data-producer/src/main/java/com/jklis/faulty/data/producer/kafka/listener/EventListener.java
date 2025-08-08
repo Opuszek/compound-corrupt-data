@@ -9,7 +9,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -37,16 +36,6 @@ public class EventListener {
             }
             dataTemplate.send(Topic.DATA.name(), new Data(event.getValue(), rawData));
         }
-    }
-    
-    @KafkaListener(topics = "DATA", containerFactory = "dataListenerContainerFactory")
-    public void receiveData(Data data) throws IOException {
-        System.out.println("Data received for file: " + data.getName());
-        List<OneByteBoolContainer> temp = new ArrayList<>(data.getValue().length);
-        for (int i=0; i<data.getValue().length; i++) {
-            temp.add(new OneByteBoolContainer(data.getValue()[i]));
-        }
-        System.out.println(temp);
     }
 
     public static List<OneByteBoolContainer> readDataFile(String fullPath) throws IOException {
