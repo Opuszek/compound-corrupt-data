@@ -8,7 +8,7 @@ import java.util.stream.IntStream;
 public class TwoByteValueContainer {
 
     private char bitData = 0b0000000000000000;
-    private static final int SIZE = 8;
+    public static final int SIZE = 8;
 
     public TwoByteValueContainer() {
     }
@@ -58,6 +58,28 @@ public class TwoByteValueContainer {
         return IntStream.range(0, SIZE)
                 .mapToObj(i -> get(i).toString())
                 .collect(Collectors.joining(" "));
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 3;
+        hash = 89 * hash + this.bitData;
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final TwoByteValueContainer other = (TwoByteValueContainer) obj;
+        return this.bitData == other.bitData;
     }
 
     public enum Value {

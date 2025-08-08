@@ -7,7 +7,7 @@ import java.util.stream.IntStream;
 public class OneByteBoolContainer {
 
     private byte bitData = 0b00000000;
-    private static final int SIZE = 8;
+    public static final int SIZE = 8;
     
     public OneByteBoolContainer() {
     }
@@ -62,6 +62,28 @@ public class OneByteBoolContainer {
 
     public int size() {
         return SIZE;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 5;
+        hash = 17 * hash + this.bitData;
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final OneByteBoolContainer other = (OneByteBoolContainer) obj;
+        return this.bitData == other.bitData;
     }
 
     @Override
