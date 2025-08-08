@@ -28,7 +28,7 @@ public class KafkaConfiguration {
     @Value("${kafka.address}")
     private String address;
 
-    @Value("{kafka.groupId}")
+    @Value("${kafka.groupId}")
     private String groupId;
 
     @Bean

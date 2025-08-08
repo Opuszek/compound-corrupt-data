@@ -26,8 +26,7 @@ public class EventListener {
     @Autowired
     private KafkaTemplate<String, Data> dataTemplate;
 
-    @KafkaListener(topics = "EVENT", groupId = "new_id",
-            containerFactory = "eventListenerContainerFactory")
+    @KafkaListener(topics = "EVENT", containerFactory = "eventListenerContainerFactory")
     public void receiveEvents(Event event) throws IOException {
         if (event.getType() == Event.Type.NEW_FILE) {
             List<OneByteBoolContainer> data = readDataFile(DATA_DIRECTORY + event.getValue());
@@ -40,8 +39,7 @@ public class EventListener {
         }
     }
     
-    @KafkaListener(topics = "DATA", groupId = "new_id",
-            containerFactory = "dataListenerContainerFactory")
+    @KafkaListener(topics = "DATA", containerFactory = "dataListenerContainerFactory")
     public void receiveData(Data data) throws IOException {
         System.out.println("Data received for file: " + data.getName());
         List<OneByteBoolContainer> temp = new ArrayList<>(data.getValue().length);
