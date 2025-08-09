@@ -31,16 +31,16 @@ public class EventListener {
             List<OneByteBoolContainer> data = readDataFile(DATA_DIRECTORY + event.getValue());
             byte[] rawData = new byte[data.size()];
             for (int i = 0; i < data.size(); i++) {
-                Jammer.jam(data.get(i));
+                Jammer.corruptData(data.get(i));
                 rawData[i] = data.get(i).bitData();
             }
-            dataTemplate.send(Topic.DATA.name(), new FaultyData(event.getValue(), rawData));
+            dataTemplate.send(Topic.FAULTY_DATA.name(), new FaultyData(event.getValue(), rawData));
         }
     }
 
     public static List<OneByteBoolContainer> readDataFile(String fullPath) throws IOException {
         byte[] data = Files.readAllBytes(Paths.get(fullPath));
-        List<OneByteBoolContainer> result = new ArrayList(data.length);
+        List<OneByteBoolContainer> result = new ArrayList<>(data.length);
         for (int i = 0; i < data.length; i++) {
             result.add(new OneByteBoolContainer(data[i]));
         }

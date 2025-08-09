@@ -11,7 +11,7 @@ public class Jammer {
     private Jammer() {
     }
 
-    public static void jam(OneByteBoolContainer container) {
+    public static void corruptData(OneByteBoolContainer container) {
         if (container == null) {
             return;
         }

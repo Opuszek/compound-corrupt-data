@@ -1,8 +1,7 @@
 package com.jklis.data.service.commons.kafka.messages;
 
 public enum Topic {
-
     EVENT,
-    DATA;
-
+    FAULTY_DATA,
+    ANALYZED_DATA;
 }

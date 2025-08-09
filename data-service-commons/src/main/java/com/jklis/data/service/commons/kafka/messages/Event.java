@@ -35,6 +35,7 @@ public class Event {
     }
 
     public enum Type {
-        NEW_FILE
+        NEW_FILE,
+        EXCEPTION
     }
 }

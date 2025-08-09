@@ -1,6 +1,5 @@
 package com.jklis.data.service.commons.configuration;
 
-import com.jklis.data.service.commons.kafka.messages.Data;
 import com.jklis.data.service.commons.kafka.messages.FaultyData;
 import java.util.HashMap;
 import java.util.Map;
@@ -70,7 +69,7 @@ public class KafkaFaultyDataConfiguration {
                 ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,
                 "earliest");
         return new DefaultKafkaConsumerFactory<>(props,
-                new StringDeserializer(), new JsonDeserializer<>(Data.class));
+                new StringDeserializer(), new JsonDeserializer<>(FaultyData.class));
     }
 
     @Bean

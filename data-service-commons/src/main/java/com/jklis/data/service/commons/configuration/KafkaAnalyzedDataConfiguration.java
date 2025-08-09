@@ -1,6 +1,5 @@
 package com.jklis.data.service.commons.configuration;
 
-import com.jklis.data.service.commons.kafka.messages.Data;
 import com.jklis.data.service.commons.kafka.messages.AnalyzedData;
 import java.util.HashMap;
 import java.util.Map;
@@ -70,7 +69,7 @@ public class KafkaAnalyzedDataConfiguration {
                 ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,
                 "latest");
         return new DefaultKafkaConsumerFactory<>(props,
-                new StringDeserializer(), new JsonDeserializer<>(Data.class));
+                new StringDeserializer(), new JsonDeserializer<>(AnalyzedData.class));
     }
 
     @Bean
