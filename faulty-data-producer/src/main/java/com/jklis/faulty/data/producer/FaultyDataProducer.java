@@ -1,6 +1,7 @@
 package com.jklis.faulty.data.producer;
 
-import com.jklis.data.service.commons.configuration.KafkaConfiguration;
+import com.jklis.data.service.commons.configuration.KafkaEventConfiguration;
+import com.jklis.data.service.commons.configuration.KafkaFaultyDataConfiguration;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Import;
@@ -9,7 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 
 @SpringBootApplication
 @EnableScheduling
-@Import(KafkaConfiguration.class)
+@Import({KafkaEventConfiguration.class, KafkaFaultyDataConfiguration.class})
 public class FaultyDataProducer {
 
     public static void main(String[] args) {

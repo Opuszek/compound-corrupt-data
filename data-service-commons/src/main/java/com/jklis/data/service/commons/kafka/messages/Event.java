@@ -1,4 +1,4 @@
-package com.jklis.data.service.commons.messages;
+package com.jklis.data.service.commons.kafka.messages;
 
 public class Event {
     

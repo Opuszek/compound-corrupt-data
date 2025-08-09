@@ -2,9 +2,9 @@ package com.jklis.binary.data.provider;
 
 import com.jklis.binary.data.library.utils.Utilities;
 import com.jklis.binary.data.provider.services.DataService;
-import com.jklis.data.service.commons.configuration.KafkaConfiguration;
-import com.jklis.data.service.commons.messages.Event;
-import com.jklis.data.service.commons.messages.Topic;
+import com.jklis.data.service.commons.configuration.KafkaEventConfiguration;
+import com.jklis.data.service.commons.kafka.messages.Event;
+import com.jklis.data.service.commons.kafka.messages.Topic;
 import java.io.IOException;
 import java.util.Map;
 import java.util.logging.Level;
@@ -21,7 +21,7 @@ import org.springframework.context.event.EventListener;
 import org.springframework.kafka.core.KafkaTemplate;
 
 @SpringBootApplication
-@Import(KafkaConfiguration.class)
+@Import(KafkaEventConfiguration.class)
 public class DataProvider {
 
     private static Logger LOGGER = Logger.getLogger(DataProvider.class.getName());

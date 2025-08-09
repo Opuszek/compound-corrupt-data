@@ -1,9 +1,9 @@
 package com.jklis.faulty.data.producer.kafka.listener;
 
 import com.jklis.data.service.commons.containers.OneByteBoolContainer;
-import com.jklis.data.service.commons.messages.Data;
-import com.jklis.data.service.commons.messages.Event;
-import com.jklis.data.service.commons.messages.Topic;
+import com.jklis.data.service.commons.kafka.messages.Event;
+import com.jklis.data.service.commons.kafka.messages.FaultyData;
+import com.jklis.data.service.commons.kafka.messages.Topic;
 import com.jklis.faulty.data.producer.service.Jammer;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -23,7 +23,7 @@ public class EventListener {
     private String DATA_DIRECTORY;
 
     @Autowired
-    private KafkaTemplate<String, Data> dataTemplate;
+    private KafkaTemplate<String, FaultyData> dataTemplate;
 
     @KafkaListener(topics = "EVENT", containerFactory = "eventListenerContainerFactory")
     public void receiveEvents(Event event) throws IOException {
@@ -34,7 +34,7 @@ public class EventListener {
                 Jammer.jam(data.get(i));
                 rawData[i] = data.get(i).bitData();
             }
-            dataTemplate.send(Topic.DATA.name(), new Data(event.getValue(), rawData));
+            dataTemplate.send(Topic.DATA.name(), new FaultyData(event.getValue(), rawData));
         }
     }
 

@@ -1,14 +1,14 @@
-package com.jklis.data.service.commons.messages;
+package com.jklis.data.service.commons.kafka.messages;
 
-public class Data {
+public abstract class Data<T> {
 
     private String name;
-    private byte[] value;
+    private T value;
 
     public Data() {
     }
 
-    public Data(String name, byte[] value) {
+    public Data(String name, T value) {
         this.name = name;
         this.value = value;
     }
@@ -21,11 +21,11 @@ public class Data {
         this.name = name;
     }
 
-    public byte[] getValue() {
+    public T getValue() {
         return value;
     }
 
-    public void setValue(byte[] value) {
+    public void setValue(T value) {
         this.value = value;
     }
 
