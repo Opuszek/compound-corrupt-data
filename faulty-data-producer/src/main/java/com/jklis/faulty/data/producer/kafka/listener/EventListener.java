@@ -19,6 +19,9 @@ public class EventListener {
 
     @Value("${data.directory}")
     private String DATA_DIRECTORY;
+    
+    @Autowired
+    Jammer jammer;
 
     @Autowired
     private KafkaTemplate<String, FaultyData> dataTemplate;
@@ -29,7 +32,7 @@ public class EventListener {
             List<OneByteBoolContainer> data = readDataFile(DATA_DIRECTORY + event.getValue());
             byte[] rawData = new byte[data.size()];
             for (int i = 0; i < data.size(); i++) {
-                Jammer.corruptData(data.get(i));
+                jammer.corruptData(data.get(i));
                 rawData[i] = data.get(i).bitData();
             }
             dataTemplate.send(Topic.FAULTY_DATA.name(), new FaultyData(event.getValue(), rawData));
