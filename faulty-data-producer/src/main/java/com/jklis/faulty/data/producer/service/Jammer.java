@@ -17,7 +17,7 @@ public class Jammer {
         }
         
         IntStream.range(0, container.size() - 1)
-                .filter(i -> getRandomBoolean(20))
+                .filter(i -> !getRandomBoolean(20))
                 .forEach(i -> container.set(i, !container.get(i)));
     }
 
