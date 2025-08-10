@@ -4,11 +4,9 @@ import com.jklis.data.service.commons.containers.OneByteBoolContainer;
 import com.jklis.data.service.commons.kafka.messages.Event;
 import com.jklis.data.service.commons.kafka.messages.FaultyData;
 import com.jklis.data.service.commons.kafka.messages.Topic;
+import static com.jklis.data.service.commons.utilities.Utilities.readDataFile;
 import com.jklis.faulty.data.producer.service.Jammer;
 import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -36,15 +34,6 @@ public class EventListener {
             }
             dataTemplate.send(Topic.FAULTY_DATA.name(), new FaultyData(event.getValue(), rawData));
         }
-    }
-
-    public static List<OneByteBoolContainer> readDataFile(String fullPath) throws IOException {
-        byte[] data = Files.readAllBytes(Paths.get(fullPath));
-        List<OneByteBoolContainer> result = new ArrayList<>(data.length);
-        for (int i = 0; i < data.length; i++) {
-            result.add(new OneByteBoolContainer(data[i]));
-        }
-        return result;
     }
 
 }

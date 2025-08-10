@@ -67,7 +67,7 @@ public class KafkaAnalyzedDataConfiguration {
                 JsonDeserializer.class);
         props.put(
                 ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,
-                "latest");
+                "earliest");
         return new DefaultKafkaConsumerFactory<>(props,
                 new StringDeserializer(), new JsonDeserializer<>(AnalyzedData.class));
     }

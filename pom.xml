@@ -29,5 +29,6 @@
         <module>data-provider</module>
         <module>faulty-data-producer</module>
         <module>faulty-data-consumer</module>
+        <module>analyzer</module>
     </modules>
 </project>
