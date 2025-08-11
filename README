@@ -1,0 +1,24 @@
+What is it?
+A program I wrote when I was getting to know Apache Kafka platform. It simulates a consumer trying to get the best approximate value when receiving data from multiple unreliable sources. 
+
+What is data?
+The data is a matrix of boolean values, something like a game in Battleships. To make serialization efficient I wrote a container class that represents 8 boolean values with a single byte.
+
+How does it works?
+The project contains four different applications working together. Those are:
+- data-provider: creates random binary data, saves it on the disk, informs about the creation of each file through Kafka.
+- faulty-data-producer(5 separate instances): reads the binary file created by data_provider and corrupts it randomly. The chance to flip each byte are configurable. After that data is sent through Kafka.
+- faulty-data-consumer: receives multiple contradictory data from faulty-data-producers and tries to form the best approximate of the source data. When there is no clear winner, it will mark the byte as UNKNOWN instead of risking a guess. The tolerance of this process is configurable.
+- analyzer: receives the final data from faulty-data-consumer, compares it with source data and writes a report about it.
+
+How to run it?
+To run this you need an Unix-like operating system, Maven, and Docker.
+Three commands should be enough:
+"mvn package" from source directory
+"docker compose build" from build directory
+"docker compose up" from build directory
+
+The application should create data and report directories and write into them. 
+
+
+
