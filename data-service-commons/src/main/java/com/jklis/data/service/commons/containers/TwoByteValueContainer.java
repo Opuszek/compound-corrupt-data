@@ -1,5 +1,7 @@
 package com.jklis.data.service.commons.containers;
 
+import java.util.Collection;
+import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
@@ -36,6 +38,12 @@ public class TwoByteValueContainer {
     
     public char bitData() {
         return bitData;
+    }
+    
+    public List<Value> values() {
+        return IntStream.range(0, SIZE)
+                .mapToObj(this::get)
+                .collect(Collectors.toList());
     }
 
     public Value get(int i) {
