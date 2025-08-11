@@ -118,6 +118,21 @@ services:
       dockerfile: ./dockerfiles/faulty-data-consumer/Dockerfile
     networks:
       - ds_bridge
+      
+  analyzer:
+    container_name: analyzer
+    image: analyzer
+    volumes:
+      - type: bind
+        source: ../data
+        target: /data
+      - type: bind
+        source: ../report
+        target: /report
+    build:
+      dockerfile: ./dockerfiles/analyzer/Dockerfile
+    networks:
+      - ds_bridge
     
   
 networks:
